@@ -28,6 +28,10 @@ The execution boundary is explicit: plan registration precedes queue submission,
 
 **Implementation foundation:** Python runtime, MuJoCo/mjlab simulation paths, SQLite job metadata, schema-validated contracts and a browser-facing studio. **Broader model framework:** Qwen3-VL-8B and Cosmos Reason 2 for perception/reasoning, Isaac GR00T N1.7 for action research, and World Labs Marble for generated worlds. The model layer is a broader integration framework; the pictured demo does not exercise every provider.
 
+## Code example
+
+[Vocabulary-bound step validator](examples/README.md) demonstrates required arguments, supported skills, numeric limits and scene targets. The example includes synthetic tests and runs locally without credentials or external services. The full application remains private.
+
 ## Current scope
 
 The local planning and Run pipeline includes vocabulary validation, registered plans, queued simulation work, replay media and measured state. The model layer and physical transfer are separate integration tracks. A completed simulation is not a hardware validation, and task success stays unknown until a task-specific evaluator supplies evidence.
