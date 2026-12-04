@@ -35,10 +35,39 @@ Registration revalidates the plan. The inspected worker rejects sample plans, st
 | Media endpoint | Replay and poster for one Run | Video is associated evidence, not hardware proof |
 | Planner registration | Bind accepted steps to a vocabulary | Missing skills cannot become executable placeholders |
 
-## Worlds and model layer
+## From a prompt to an inspectable behavior
+
+The studio's useful unit is a versioned behavior with evidence. A prompt selects a robot and world, and the planner works against a bounded vocabulary. The registration boundary checks that vocabulary identity, revision and digest still match and that every step is executable by the supported runtime. A missing skill becomes an explicit training request or refusal instead of a placeholder action.
+
+Accepted work receives a Run identifier before dispatch. The queue advances execution, the worker records physics state, and rendering attaches replay media to the same result. Product surfaces read that shared identity: a workflow editor, skill page and history view should agree on what ran, where it ran and what was measured. A retry is another attempt with another Run, preserving the failed attempt for diagnosis.
+
+| Artifact | Required relationship | Why it matters |
+|---|---|---|
+| Plan | Exact skill vocabulary and backend identity | Prevent stale plans or template output masquerading as model reasoning |
+| Registered plan | Immutable validated steps | Prevent changed content from reusing accepted identity |
+| Run | Plan/skill, robot, world and parameters | Join execution context to the result |
+| Replay | Media attached to that Run | Avoid unrelated video standing in for execution evidence |
+| Metrics | Measured state and evaluator provenance | Separate completed processing from achieved behavior |
+
+## Worlds, perception and action models
 
 The broader product combines generated visual environments with a physics representation and closed-loop policy evaluation: render observations, query a policy, apply actions, then measure the resulting state. A photoreal world is not automatically a collision-valid or robot-safe training environment.
 
 The portfolio's Qwen, Cosmos, GR00T and Marble framework belongs above and beside this orchestration. Model availability, revision, license, robot adaptation and actual connection state must be established per integration. Naming a model in the design does not establish a trained robot policy.
 
 Reviewed landmarks: the v5 shared brief, `runtime/worker/service.py`, the planner-plan schema and Run API contract. No internal run artifacts or implementation files are included in this showcase.
+
+## Compact workflow reference
+
+```mermaid
+flowchart LR
+  P[Task prompt] --> V[Planner with versioned skill vocabulary]
+  V --> G{Validate and register}
+  G -->|Unsupported| N[Needs a new skill or refusal]
+  G -->|Accepted| Q[Run queue]
+  W[World and robot configuration] --> Q
+  Q --> S[Simulation worker]
+  S --> R[Run evidence and media]
+  R --> U[Create, Workflows and My Duck]
+  U -.-> H[Physical export and verification]
+```

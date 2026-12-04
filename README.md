@@ -12,20 +12,11 @@ A project by **Luke Phillips and his co-founder at Atropos Labs**. [Portfolio de
 
 The studio brings together task planning, skill catalogs, world selection, workflow editing and Run evidence. A planner can propose only skills from a supplied vocabulary. Validation and registration happen before execution. One Run record connects queue state, simulation, media and measurements across the interface.
 
-```mermaid
-flowchart LR
-  P[Task prompt] --> V[Planner with versioned skill vocabulary]
-  V --> G{Validate and register}
-  G -->|Unsupported| N[Needs a new skill or refusal]
-  G -->|Accepted| Q[Run queue]
-  W[World and robot configuration] --> Q
-  Q --> S[Simulation worker]
-  S --> R[Run evidence and media]
-  R --> U[Create, Workflows and My Duck]
-  U -.-> H[Physical export and verification]
-```
+![Rekursive architecture: components, workflow and execution boundaries](media/architecture.png)
 
-The dashed physical path is a separate acceptance boundary. A completed simulation or a convincing video does not certify a hardware-ready skill.
+[Explore the architecture and interface contracts →](docs/architecture.md)
+
+The execution boundary is explicit: plan registration precedes queue submission, and physical transfer has a separate acceptance process.
 
 ## Engineering focus
 
@@ -33,9 +24,9 @@ The dashed physical path is a separate acceptance boundary. A completed simulati
 - **One evidence record:** separate queue metadata from authoritative results so pages share the same Run.
 - **Measured simulation:** retain falls, upright ratio, displacement and explicit task-success status.
 - **Composable behavior:** use workflows, triggers and personalities above reusable skills.
-- **Honest previews:** keep unsupported models, missing skills and unmeasured outcomes visible.
+- **Explicit execution states:** distinguish missing skills, queued work, completed rendering and evaluated task outcomes.
 
-**Implementation foundation:** Python runtime, MuJoCo/mjlab simulation paths, SQLite job metadata, schema-validated contracts and a browser-facing studio. **Broader model framework:** Qwen3-VL-8B and Cosmos Reason 2 for perception/reasoning, Isaac GR00T N1.7 for action research, and World Labs Marble for generated worlds, as described in the confirmed portfolio. These model names describe the broader integration architecture, not proof that every model powers the pictured demo.
+**Implementation foundation:** Python runtime, MuJoCo/mjlab simulation paths, SQLite job metadata, schema-validated contracts and a browser-facing studio. **Broader model framework:** Qwen3-VL-8B and Cosmos Reason 2 for perception/reasoning, Isaac GR00T N1.7 for action research, and World Labs Marble for generated worlds, as described in the confirmed portfolio. The model layer is a broader integration framework; the pictured demo does not exercise every provider.
 
 ## Ownership and status
 
