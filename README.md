@@ -36,9 +36,39 @@ The execution boundary is explicit: plan registration precedes queue submission,
 
 **Implementation foundation:** Python runtime, MuJoCo/mjlab simulation paths, SQLite job metadata, schema-validated contracts and a browser-facing studio. **Broader model framework:** Qwen3-VL-8B and Cosmos Reason 2 for perception/reasoning, Isaac GR00T N1.7 for action research, and World Labs Marble for generated worlds. The model layer is a broader integration framework; the pictured demo does not exercise every provider.
 
-## Code example
+## Explore the implementation
 
-[Vocabulary-bound step validator](examples/README.md) demonstrates required arguments, supported skills, numeric limits and scene targets. The example includes synthetic tests and runs locally without credentials or external services. The full application remains private.
+[Runnable orchestration core and code map](engineering/README.md) · [Compact step validator](examples/README.md)
+
+| Area | Read first | Engineering significance |
+| --- | --- | --- |
+| Workflow composition | [Graph validator](engineering/graph.py) | Checks typed connections, required inputs, cycles and available adapters. |
+| Model-output boundaries | [Planner semantics](engineering/planner.py) | Resolves skill arguments and scene targets against an explicit vocabulary. |
+| Execution evidence | [Run journal](engineering/journal.py) | Keeps authoritative history separate from a recoverable UI snapshot. |
+| Contract checks | [Schema subset](engineering/schema.py) | Validates bounded records without a third-party runtime. |
+| Failure behavior | [Tests](engineering/test_core.py) | Covers disconnected adapters, invalid plans, interrupted records and concurrent writers. |
+
+```sh
+cd engineering
+python -m unittest discover -v
+```
+
+The Python package runs on macOS/Linux with the standard library. It publishes the validation and persistence layers; the full application, model integrations and robot-control work remain private.
+
+## From a creative prompt to inspectable evidence
+
+A useful robot studio must preserve the difference between a proposed behavior and a measured result. Rekursive separates skill selection, workflow compatibility, adapter availability, execution and evaluation. That separation lets a creator inspect why a plan cannot run before launching a simulation, and later compare the output with the intended task.
+
+The workflow graph describes which typed artifacts move between components. Planner steps refer to a vocabulary rather than arbitrary executable instructions. A shared Run record carries evidence across views, while a recoverable snapshot keeps the interface independent of the authoritative history. This makes failure and partial progress visible instead of collapsing them into a single success label.
+
+![Rekursive studio overview](media/homepage.jpg)
+
+*The studio groups creation, workflows and evidence around reusable robot behavior.*
+
+![Rekursive text-to-motion interface](media/text-to-motion.jpg)
+
+*Text-to-motion connects a proposed task with its simulation and review surfaces.*
+
 
 ## Current scope
 
