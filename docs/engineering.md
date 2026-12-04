@@ -20,4 +20,4 @@ Hardware introduces actuator limits, sensing errors, contact differences and env
 
 ## Reproducible evidence
 
-A useful result needs the robot, world, policy revision, parameters and evaluator alongside its replay. I want a failed attempt to remain inspectable, not disappear when a retry succeeds. For physical transfer, we need the same version discipline plus hardware measurements under explicit operating limits.
+A useful result needs the robot, world, policy revision, parameters and evaluator alongside its replay. Failed attempts remain part of the evidence even when a retry succeeds. Physical transfer requires the same version discipline plus hardware measurements under explicit operating limits.

@@ -55,7 +55,6 @@ The broader product combines generated visual environments with a physics repres
 
 Qwen, Cosmos, GR00T and Marble sit above and beside this orchestration. Model availability, revision, license, robot adaptation and actual connection state must be established per integration. Each integration needs a robot-compatible policy and a reproducible execution path.
 
-
 ## Compact workflow reference
 
 ```mermaid

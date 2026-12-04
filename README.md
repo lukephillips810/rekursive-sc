@@ -1,6 +1,6 @@
 # Rekursive | A creative studio for standardized robots
 
-My co-founder and I are building Rekursive at Atropos Labs: a creative studio for standardized robots, starting with Microduck. The workflow is to describe a behavior, test it in a world, refine it and package it as a reusable skill.
+Rekursive is a creative studio for standardized robots from Atropos Labs, starting with Microduck. The workflow is to describe a behavior, test it in a world, refine it and package it as a reusable skill.
 
 [Portfolio demo](https://lukekphillips.com) · [Architecture](docs/architecture.md) · [Evidence and tradeoffs](docs/engineering.md)
 
@@ -30,6 +30,6 @@ The execution boundary is explicit: plan registration precedes queue submission,
 
 ## Current scope
 
-We have a local planning and Run pipeline with vocabulary validation, registered plans, queued simulation work, replay media and measured state. The model layer and physical transfer are separate integration tracks. A completed simulation is not a hardware validation, and task success stays unknown until a task-specific evaluator supplies evidence.
+The local planning and Run pipeline includes vocabulary validation, registered plans, queued simulation work, replay media and measured state. The model layer and physical transfer are separate integration tracks. A completed simulation is not a hardware validation, and task success stays unknown until a task-specific evaluator supplies evidence.
 
-We build the studio and orchestration layer on work from Pollen Robotics, NVIDIA, Alibaba/Qwen, World Labs and the simulation community. [Credits and model references](docs/credits.md).
+The studio and orchestration layer build on work from Pollen Robotics, NVIDIA, Alibaba/Qwen, World Labs and the simulation community. [Credits and model references](docs/credits.md).
