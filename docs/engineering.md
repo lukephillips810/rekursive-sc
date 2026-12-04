@@ -16,12 +16,8 @@ Restricting a planner to known skills makes behavior easier to inspect and valid
 
 ## Simulation does not certify physical transfer
 
-Hardware introduces actuator limits, sensing errors, contact differences and environment variation. Exporting a package is distinct from running it safely on a physical robot. Stronger hardware claims require version-matched physical evidence. This showcase makes no such claim.
+Hardware introduces actuator limits, sensing errors, contact differences and environment variation. Exporting a package is distinct from running it safely on a physical robot. Stronger hardware claims require version-matched physical evidence.
 
-## Model and media provenance
+## Reproducible evidence
 
-Each engine, model and robot asset has its own terms. The product layer does not inherit a single license merely because a library is open source. The included screenshot retains Pollen credit and Preview labeling. No mesh, weight, manufacturer press photo or private world-generation output is redistributed.
-
-## Validation scope
-
-This publication reviewed selected contracts and source, the outgoing documentation and the approved demo poster. No new physics benchmark, training job, model call or hardware run occurred. The portfolio video illustrates the browser experience; it is not a new acceptance test performed for this repository.
+A useful result needs the robot, world, policy revision, parameters and evaluator alongside its replay. I want a failed attempt to remain inspectable, not disappear when a retry succeeds. For physical transfer, we need the same version discipline plus hardware measurements under explicit operating limits.

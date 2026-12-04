@@ -23,7 +23,7 @@ stateDiagram-v2
 
 The planner receives a prompt and a bounded skill vocabulary. The response identifies the exact vocabulary ID, revision and digest, the producing backend, ordered steps and validation outcome. It can return a plan, a request for a new skill, or a refusal. A grammar/template backend must be labeled as such; it cannot be represented as model inference.
 
-Registration revalidates the plan. The inspected worker rejects sample plans, stale vocabularies, unknown skill arguments and unsupported target-aware execution. A registered plan ID cannot be reused with changed content. These checks prevent a visually plausible plan from becoming an arbitrary command channel.
+Registration revalidates the plan. The worker rejects sample plans, stale vocabularies, unknown skill arguments and unsupported target-aware execution. A registered plan ID cannot be reused with changed content. These checks prevent a visually plausible plan from becoming an arbitrary command channel.
 
 ## Publicly explainable interfaces
 
@@ -53,9 +53,8 @@ Accepted work receives a Run identifier before dispatch. The queue advances exec
 
 The broader product combines generated visual environments with a physics representation and closed-loop policy evaluation: render observations, query a policy, apply actions, then measure the resulting state. A photoreal world is not automatically a collision-valid or robot-safe training environment.
 
-The portfolio's Qwen, Cosmos, GR00T and Marble framework belongs above and beside this orchestration. Model availability, revision, license, robot adaptation and actual connection state must be established per integration. Naming a model in the design does not establish a trained robot policy.
+Qwen, Cosmos, GR00T and Marble sit above and beside this orchestration. Model availability, revision, license, robot adaptation and actual connection state must be established per integration. Each integration needs a robot-compatible policy and a reproducible execution path.
 
-Reviewed landmarks: the v5 shared brief, `runtime/worker/service.py`, the planner-plan schema and Run API contract. No internal run artifacts or implementation files are included in this showcase.
 
 ## Compact workflow reference
 
