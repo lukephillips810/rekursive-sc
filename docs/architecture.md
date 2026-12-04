@@ -69,3 +69,15 @@ flowchart LR
   R --> U[Create, Workflows and My Duck]
   U -.-> H[Physical export and verification]
 ```
+
+## Composition across skills, worlds and personalities
+
+A skill describes a bounded behavior for a compatible robot and runtime. A workflow connects skills into an inspectable sequence with timing, parameters and per-step evidence. A personality adds preferences and trigger rules above those skills; it does not make an unsupported primitive executable. This layered representation lets a creator refine behavior without erasing the lower-level contracts that make execution reproducible.
+
+World selection is another versioned input. A visual reconstruction can supply appearance, while the physics world supplies collision geometry and dynamics. Treating those as separate artifacts avoids assuming that a convincing rendered room is already a valid training environment. Generated-world providers fit behind this boundary rather than replacing physics acceptance.
+
+The creative loop ends in a package with identity and provenance: robot compatibility, skill and policy revisions, parameters, dependencies and associated Runs. Sharing and remixing should preserve that lineage. A simulation result can accompany a package; a physical-performance claim requires its own matching evidence. The community interface is built around viewing and comparing behavior rather than treating a model file alone as a complete product.
+
+## Multiple robot surfaces, explicit capability boundaries
+
+Microduck anchors the skill and Run workflow. The gallery's newer Sprout recording shows a different integration surface: the official model loaded in a browser MuJoCo simulator, with pose, gantry and interaction controls. That model-level demonstration is distinct from a learned walking policy or a complete robot-specific skill pipeline. The same separation between available model, executable behavior and measured result keeps expansion to other standardized bodies understandable.

@@ -1,12 +1,20 @@
 # Rekursive | A creative studio for standardized robots
 
-Rekursive is a creative studio for standardized robots from Atropos Labs, starting with Microduck. The workflow is to describe a behavior, test it in a world, refine it and package it as a reusable skill.
+Rekursive is a creative studio for standardized robots from Atropos Labs. It gives robot owners and behavior creators a common workflow: describe a move, test it in a world, refine its timing and behavior, and package it as a reusable skill. Microduck is the starting platform; the gallery also includes the newer Sprout browser simulator.
 
-[Portfolio demo](https://lukekphillips.com) · [Architecture](docs/architecture.md) · [Evidence and tradeoffs](docs/engineering.md)
+[Product gallery](docs/gallery.md) · [Architecture](docs/architecture.md) · [Evidence and tradeoffs](docs/engineering.md)
 
 ![Rekursive's browser demo: a task prompt beside Microduck in a simulated apartment](media/browser-demo.jpg)
 
 *Microduck in the browser simulation. Robot imagery: Pollen Robotics, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).*
+
+[View all screenshots and demos →](docs/gallery.md)
+
+## The product premise
+
+Standardized robot bodies make behavior easier to reproduce and compare. Rekursive builds the creative layer above the model and simulation stack: a place to inspect a motion, compose skills, shape a personality and share a package with its lineage and evidence. The goal is for a creator to work with behavior rather than repeatedly assemble robotics infrastructure.
+
+Skills are the reusable units; workflows arrange them; personalities add preferences, triggers and rules. Worlds provide the test context, and a shared Run record preserves what actually happened. The community direction centers on video, remix lineage and version-matched simulation or physical evidence.
 
 ## System overview
 
